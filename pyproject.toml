@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "transcribe video file or http link"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["edge-tts==7.3.1", "pysrt"]
 
 [dependency-groups]
 dev = ["ty"]

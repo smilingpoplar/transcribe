@@ -54,7 +54,6 @@ install-common:
 	@mkdir -p transcribe/bin/
 	@GOBIN=`realpath transcribe/bin/` go install github.com/smilingpoplar/translate/cmd/translate@latest
 	@GOBIN=`realpath transcribe/bin/` go install github.com/smilingpoplar/subtitle-translate/cmd/subtitle-translate@latest
-	@uv tool install edge-srt-to-speech
 	@uv tool install -e .
 
 .PHONY: install-mlx

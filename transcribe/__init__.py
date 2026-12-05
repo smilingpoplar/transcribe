@@ -169,10 +169,12 @@ def translate_subtitles(audio_file: Path):
 
 def gen_tts(audio_file: Path):
     """edge-tts生成音频"""
+    from .tts import srt_to_speech
+
     frm, to = audio_file.with_suffix(".zh.srt"), audio_file.with_suffix(".zh.mp3")
     if frm.exists() and not to.exists():
         log("Generating tts")
-        run_cmd(f'edge-srt-to-speech --voice zh-CN-XiaoxiaoNeural "{frm}" "{to}"')
+        srt_to_speech(frm, to)
 
 
 def print_clickable_path(path: Path):
