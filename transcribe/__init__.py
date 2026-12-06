@@ -62,7 +62,14 @@ signal.signal(signal.SIGINT, cleanup)
 def download_link(url_or_file: str) -> tuple[Path, Path]:
     """处理视频文件或http链接"""
     if re.match(r"^https?://", url_or_file):
-        yt = "yt-dlp --cookies-from-browser chrome"
+        # 钥匙串读得到Chrome Safe Storage才用浏览器cookie；读不到（拒绝过/
+        # agent环境）不带参数，由 ~/.config/yt-dlp/config 全局提供cookies.txt
+        keychain_ok = subprocess.run(
+            ["security", "find-generic-password", "-s", "Chrome Safe Storage", "-w"],
+            capture_output=True,
+        ).returncode == 0
+        cookie_opt = "--cookies-from-browser chrome" if keychain_ok else ""
+        yt = f"yt-dlp {cookie_opt}"
         title: str = run_cmd(
             f'{yt} --get-title "{url_or_file}"',
             capture_output=True,
